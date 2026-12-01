@@ -3,20 +3,24 @@
   "format": 1,
   "name": "Let's Go Recomp",
   "repo": "raulzrrs/letsgo-recomp",
-  "game": {
-    "kind": "folder",
-    "label": "Your extracted copy of Pokémon: Let's Go, Eevee! or Pikachu!: the folder with exefs and romfs (.xci and .nsp files must be extracted first).",
-    "check": { "file": "exefs/main.npdm" }
-  },
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your extracted copy of Pokémon: Let's Go, Eevee! or Pikachu!: the folder with exefs and romfs (.xci and .nsp files must be extracted first).",
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "exefs/main.npdm" }
+    }
+  ],
   "start": {
     "program": ["LetsGoRecomp.exe"],
-    "args": ["--play", "--game", "{game}"]
+    "args": ["--play"]
   },
   "prepare": {
     "program": ["LetsGoRecomp.exe"],
-    "args": ["--prepare", "--game", "{game}"],
+    "args": ["--prepare", "--game={input:game}"],
     "label": "Game files and game code for your PC",
-    "timeout": 7200
+    "done": ["{install}/extracted/romfs.bin", "{install}/extracted/lasgame.dll"],
+    "keeps_copy": true
   },
   "config": [
     {
@@ -26,6 +30,7 @@
     }
   ],
   "folders": {
+    "game": [{ "path": "{install}/extracted" }],
     "saves": [
       { "path": "{install}/save-pikachu", "if": "{install}/save-pikachu" },
       { "path": "{install}/save" }
